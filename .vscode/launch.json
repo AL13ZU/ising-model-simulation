@@ -1,0 +1,175 @@
+{
+    "configurations": [
+        {
+            "name": "(1) Debug utils.c (WINDOWS)",
+            "type": "cppvsdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/utils.exe",
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "preLaunchTask": "Compile utils"
+        },
+        {
+            "name": "(1) Debug utils.c (MAC)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/utils.exe",
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "lldb",
+            "preLaunchTask": "Compile utils"
+        },
+        {
+            "name": "(1) Debug utils.c (LINUX)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/utils.exe",
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "preLaunchTask": "Compile utils"
+        },
+        {
+            "name": "(2) Debug observables.c (WINDOWS)",
+            "type": "cppvsdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/observables.exe",
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "preLaunchTask": "Compile observables"
+        },
+        {
+            "name": "(2) Debug observables.c (MAC)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/observables.exe",
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "lldb",
+            "preLaunchTask": "Compile observables"
+        },
+        {
+            "name": "(2) Debug observables.c (LINUX)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/observables.exe",
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "preLaunchTask": "Compile observables"
+        },
+        {
+            "name": "(3) Debug analysis.c (WINDOWS)",
+            "type": "cppvsdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/analysis.exe",
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "preLaunchTask": "Compile analysis"
+        },
+        {
+            "name": "(3) Debug analysis.c (MAC)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/analysis.exe",
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "lldb",
+            "preLaunchTask": "Compile analysis"
+        },
+        {
+            "name": "(3) Debug analysis.c (LINUX)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/analysis.exe",
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "preLaunchTask": "Compile analysis"
+        },
+        {
+            "name": "(4) Debug metropolis.c (WINDOWS)",
+            "type": "cppvsdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/metropolis.exe",
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "preLaunchTask": "Compile metropolis"
+        },
+        {
+            "name": "(4) Debug metropolis.c (MAC)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/metropolis.exe",
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "lldb",
+            "preLaunchTask": "Compile metropolis"
+        },
+        {
+            "name": "(4) Debug metropolis.c (LINUX)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/metropolis.exe",
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "preLaunchTask": "Compile metropolis"
+        },
+        {
+            "name": "(5) Run the simulation (WINDOWS)",
+            "type": "cppvsdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/ising.exe",
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "preLaunchTask": "Compile ising"
+        },
+        {
+            "name": "(5) Run the simulation (MAC)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/ising.exe",
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "lldb",
+            "preLaunchTask": "Compile ising"
+        },
+        {
+            "name": "(5) Run the simulation (LINUX)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/ising.exe",
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "preLaunchTask": "Compile ising"
+        },
+    ],
+    "version": "2.0.0"
+}

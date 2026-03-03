@@ -1,0 +1,145 @@
+{
+    "tasks": [
+        {
+            "type": "shell",
+            "label": "Compile analysis",
+            "command": "gcc",
+            "args": [
+                "-DDEBUG_ANALYSIS",
+                "-Wall",
+                "analysis.c",
+                "io.c",
+                "memory.c",
+                "metropolis.c",
+                "observables.c",
+                "random.c",
+                "utils.c",
+                "-g",
+                "-lm",
+                "-o",
+                "analysis.exe"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": "$gcc",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "detail": "Compiles analysis.c in DEBUG mode"
+        },
+        {
+            "type": "shell",
+            "label": "Compile ising",
+            "command": "gcc",
+            "args": [
+                "-Wall",
+                "analysis.c",
+                "io.c",
+                "ising.c",
+                "memory.c",
+                "metropolis.c",
+                "observables.c",
+                "random.c",
+                "utils.c",
+                "-g",
+                "-lm",
+                "-O3",
+                "-o",
+                "ising.exe"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": "$gcc",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "detail": "Compiles ising.c in normal mode"
+        },
+        {
+            "type": "shell",
+            "label": "Compile metropolis",
+            "command": "gcc",
+            "args": [
+                "-DDEBUG_METROPOLIS",
+                "-Wall",
+                "analysis.c",
+                "io.c",
+                "memory.c",
+                "metropolis.c",
+                "observables.c",
+                "random.c",
+                "utils.c",
+                "-g",
+                "-lm",
+                "-o",
+                "metropolis.exe"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": "$gcc",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "detail": "Compiles metropolis.c in DEBUG mode"
+        },
+        {
+            "type": "shell",
+            "label": "Compile observables",
+            "command": "gcc",
+            "args": [
+                "-DDEBUG_OBSERVABLES",
+                "-Wall",
+                "memory.c",
+                "observables.c",
+                "random.c",
+                "utils.c",
+                "-g",
+                "-lm",
+                "-o",
+                "observables.exe"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": "$gcc",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "detail": "Compiles observables.c in DEBUG mode"
+        },
+        {
+            "type": "shell",
+            "label": "Compile utils",
+            "command": "gcc",
+            "args": [
+                "-DDEBUG_UTILS",
+                "-Wall",
+                "io.c",
+                "memory.c",
+                "random.c",
+                "utils.c",
+                "-g",
+                "-lm",
+                "-o",
+                "utils.exe"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": "$gcc",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "detail": "Compiles utils.c in DEBUG mode"
+        },
+    ],
+    "version": "2.0.0"
+}
