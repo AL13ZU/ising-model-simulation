@@ -27,9 +27,49 @@ void med_var(double* data, int n, double* mean, double* variance)
 /**
  * Calculates the normalized histogram of a given series of measurements.
  */
-void histogram(double* data, int n_data, double* hist, int n_bins, double* delta, double* min, double* max)
+void histogram(double* data, int N_data, double* Hist, int N_intervalos, double* delta, double* Min, double* Max)
 {
+    //Doy un valor cualquiera al minimo y al maximo (pongo la estrellita porque min y max son punteros)
+    *Min = data[0];
+    *Max = data[0];
+
+    for (int i = 0; i<N_data; i++){ //Calculo maximo y minimo
+        if (data[i]<*Min)
+            *Min = data[i];
+        if(data[i]>*Max)
+            *Max = data[i];
+    }
+
+    *delta = (*Max-*Min)/N_intervalos; //La cantidad de números que hay por cada caja
+
+    for (int i =0; i<N_intervalos ;i++) //Inicializo el histograma a 0
+        Hist[i] =0;
+
+    int n;
+    double c;
+    //Hago que Hist sea la función de las "cajas" y cada vez que un número aparece en una caja lo meto ahi
+    for (int i = 0; i<N_data ; i++){
+        if (data[i] == *Max)
+            n=N_intervalos-1; //si el valor es el máximo lo almaceno en la ultima caja
+        else
+            n = (data[i]-*Min)/(*delta);
+            /*
+        Divido la "posición" en la que aparece el valor respecto a cuantos valores caben por caja para ver en que caja esta
+        Como n es entero se queda solo con la parte "entera" del numero que me dará la caja en la que esta
+        (PERO SI EL VALOR ES MAXIMO n = max-min/(max-min/Nintervalos) = Nintervalos.
+        COmo el array tiene  N_divisiones espacios, si va de 0 a N_divisiones se saldria de rango (tiene N_div+1 espacios)
+            */
+        Hist[n] = Hist[n] + 1;
+
+    }
+    //Normalizo el histograma
+    for (int i=0; i<N_intervalos; i++){
+        //Hist[i]= Hist[i]/(N_data);
+        ///LA NORMALIZACIÓN ASÍ ESTA MAL PORQUE LO QUE TIENE QUE ESTAR NORMALIZADO ES EL AREA
+        Hist[i]= Hist[i]/(N_data*(*delta));
+    }
 }
+
 
 #ifdef DEBUG_ANALYSIS
 void print_debug_analysis(Parameters parameters, double* energy, double* magnetization, double* abs_magnetization) {
