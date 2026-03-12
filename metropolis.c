@@ -13,7 +13,7 @@ void measure_observables(Parameters* parameters, Lattice* lattice, double* energ
     int i;
     for(i=0;i<parameters->n_measurements;i++){
         //Como no sé si hay generada una configuración inicialmente, genero primero una configuración como me ha aconsejado el doctorando, lo que equivale a desechar la inicial si la hubiera
-        generate_configuration(&parameters,lattice->s);
+        generate_configuration(parameters,lattice->s);
         energy[i]=calculate_energy(lattice->s,lattice->xp,lattice->yp,lattice->L);
         magnetization[i]=calculate_magnetization(lattice->s,lattice->L);
         //No sé si las L que hay que pasar a energy y a magnetization son las del struct parameters o de lattice
