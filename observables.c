@@ -46,7 +46,12 @@ double calculate_energy(char* s, int* xp, int* yp, int L) {
  * using equation 9.2.
  */
 double calculate_magnetization(char* s, int L) {
-    return 0;
+    int size = L*L;                 // Calculo el tamaño del array
+    int m = 0;                      // magnetización
+    for (int i = 0; i<size; i++){
+        m = m + s[i];               // calculo la magnetización como la suma de spines
+    }
+    return m;
 }
 
 #ifdef DEBUG_OBSERVABLES
