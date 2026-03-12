@@ -24,7 +24,8 @@ void generate_all_down_configuration(char *s, int L) {
  * Spins alternate between +1 and -1 in a checkerboard pattern.
  */
 void generate_chess_board_configuration(char *s, int L) {
-    for(int i=0, i<L; i++){
+    size = L*L ;
+    for(int i=0, i<size; i++){
         s[i]=(-1)^(i) ; //va alternando el signo
     }
 }
