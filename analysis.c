@@ -93,17 +93,17 @@ void print_debug_analysis(Parameters parameters, double* energy, double* magneti
     printf("\n");
 }
 
-void print_analysis_histogram(double* energy, double* magnetization, int n_measurements) {
+void print_analysis_histogram(double* energy, double* magnetization, Parameters parameters) {
     int n_bins = 20;
     double* hist = (double*)malloc(n_bins * sizeof(double));
     double delta, min, max;
     char filename[256];
 
-    histogram(energy, n_measurements, hist, n_bins, &delta, &min, &max);
+    histogram(energy, parameters.n_measurements, hist, n_bins, &delta, &min, &max);
     sprintf(filename, "results/energy_histogram_L%d.txt", parameters.L);
     save_histogram(filename, hist, n_bins, delta, min);
-
-    histogram(magnetization, n_measurements, hist, n_bins, &delta, &min, &max);
+  
+    histogram(magnetization, parameters.n_measurements, hist, n_bins, &delta,  &min, &max);
     sprintf(filename, "results/magnetization_histogram_L%d.txt", parameters.L);
     save_histogram(filename, hist, n_bins, delta, min);
 
@@ -135,7 +135,7 @@ int main() {
     // Compute and print the observables
     print_debug_analysis(parameters, energy, magnetization, abs_magnetization);
     if (parameters.configuration_flag == 0) {
-        print_analysis_histogram(energy, magnetization, parameters.n_measurements);
+        print_analysis_histogram(energy, magnetization, parameters);
     }
 
     // Release allocated memory
