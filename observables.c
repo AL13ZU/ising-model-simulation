@@ -7,19 +7,19 @@
 void build_direction_vectors(int *xp, int *yp, int *xm, int *ym, int L) {
 
     //Creo el bucle para asignar los valores que hay que sumar para moverse arriba y a la derecha
-    for ( int i = 0; i< (L+1); i++){ //No llega hasta L porque el ultimo índice de la "fila" o de la columna tiene que ser distinto para cumplir periodicidad
+    for ( int i = 0; i< (L-1); i++){ //No llega hasta L porque el ultimo índice de la "fila" o de la columna tiene que ser distinto para cumplir periodicidad
         xp[i] = 1; //Moverse a la derecha
         yp[i] = L; //Moverse hacia arriba
     }
-    xp[L] = -(L-1); //Si es el ultimo de la fila para ir al siguiente voy al primero de la fila
-    yp[L] = -L*(L-1); //Si es el ultimo de la columna voy al principio
+    xp[L-1] = (-1)*(L-1); //Si es el ultimo de la fila para ir al siguiente voy al primero de la fila
+    yp[L-1] = (-1)*L*(L-1); //Si es el ultimo de la columna voy al principio
 
     //Creo el bucle para los valores que van abajo y a la izquierda
     for(int i = 1; i<L; i++){ //Empieza en 1 porque el ultimo de cada fila y columna es el que se comporta distinto para cumplir condiciones periódicas
         xm[i]= -1; //Moverse izquierda
         ym[i] = -L; //Moverse abajo
     }
-    xm[0]= L+1; //Si es el primero de la fila me muevo al último
+    xm[0]= L-1; //Si es el primero de la fila me muevo al último
     ym[0] = L*(L-1); //Si es el primero de la columna se mueve al último
 }
 
@@ -38,7 +38,7 @@ double calculate_energy(char* s, int* xp, int* yp, int L) {
             n++;
         }
     }
-    return energia;
+    return energia/(2*L*L);
 }
 
 /**
@@ -51,6 +51,7 @@ double calculate_magnetization(char* s, int L) {
     for (int i = 0; i<size; i++){
         m = m + s[i];               // calculo la magnetización como la suma de spines
     }
+    m /= L*L;
     return m;
 }
 
