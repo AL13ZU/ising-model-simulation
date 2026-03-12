@@ -36,7 +36,7 @@ void generate_all_down_configuration(char *s, int L) {
 void generate_chess_board_configuration(char *s, int L) {
     int size = L*L ;
     for(int i=0; i<size; i++){
-        s[i]=(-1)^(i) ; //va alternando el signo
+        s[i] = (-1)^(i) ; //va alternando el signo
     }
 }
 
@@ -49,16 +49,10 @@ void generate_configuration(Parameters* parameters, char *s) {
     //1->todo +1
     //2->todo -1
     //3->ajedrez
-    if(parameters->configuration_flag==0) generate_random_configuration(&s,parameters->L);
-    else{
-        if(parameters->configuration_flag==1) generate_all_up_configuration(&s,parameters->L);
-        else{
-            if(parameters->configuration_flag==2) generate_all_down_configuration(&s,parameters->L);
-            else{
-                if(parameters->configuration_flag==3) generate_chess_board_configuration(&s,parameters->L);
-            }
-        }
-    }
+    if(parameters->configuration_flag==0) generate_random_configuration(s,parameters->L);
+    if(parameters->configuration_flag==1) generate_all_up_configuration(s,parameters->L);
+    if(parameters->configuration_flag==2) generate_all_down_configuration(s,parameters->L);
+    if(parameters->configuration_flag==3) generate_chess_board_configuration(s,parameters->L);
 }
 
 #ifdef DEBUG_UTILS
