@@ -13,7 +13,7 @@ void save_configuration(const char* filename, char* s, int L) {
         exit;
     }
     else{
-        int n; //Controla el array 
+        int n= 0; //Controla el array 
         for (int i =0; i < L; i++){
             for (int j = 0; j<L;j++){
                 fprintf(f,"%s  ",s[n]); //Printeo el estado de la partícula n
