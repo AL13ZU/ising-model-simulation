@@ -11,12 +11,20 @@ void generate_random_configuration(char *s, int L) {
  * Generates an all-up configuration of spins for the Ising model.
  */
 void generate_all_up_configuration(char *s, int L) {
+    int size = L*L;                     //Calculo la longitud del array
+    for (int i = 0; i<size; i++){
+        s[i] = 1;                       //Les doy el valor 1 (spin "up")
+    }
 }
 
 /**
  * Generates an all-down configuration of spins for the Ising model.
  */
 void generate_all_down_configuration(char *s, int L) {
+    int size = L*L;                     //Calculo la longitud del array
+    for (int i = 0; i<size; i++){
+        s[i] = -1;                       //Les doy el valor -1 (spin "down")
+    }
 }
 
 /**
