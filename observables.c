@@ -28,7 +28,17 @@ void build_direction_vectors(int *xp, int *yp, int *xm, int *ym, int L) {
  * the equation in section 9.2.2.
  */
 double calculate_energy(char* s, int* xp, int* yp, int L) {
-    return 0;
+
+    double energia = 0;
+    int n = 0; //Guarda la posicion de la particula de la cual calculo la energía en cada iteración del bucle
+
+    for(int y = 0; y<L; y++){ // Bucle para recorrer los valores de yp
+        for(int x = 0; x<L; x++){ //Bucle para recorrer los valores de xp
+            energia += s[n]*(s[n+xp[x]]+s[n+yp[y]]); //Multiplico todos los spins por el de su derecha e izquierda
+            n++;
+        }
+    }
+    return energia;
 }
 
 /**
