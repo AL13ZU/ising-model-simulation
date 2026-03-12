@@ -8,7 +8,7 @@
       "stopAtEntry": false,
       "cwd": "${workspaceFolder}",
       "environment": [],
-      "externalConsole": false,
+      "console": "integratedTerminal",
       "preLaunchTask": "Compile utils"
     },
     {
@@ -42,7 +42,7 @@
       "stopAtEntry": false,
       "cwd": "${workspaceFolder}",
       "environment": [],
-      "externalConsole": false,
+      "console": "integratedTerminal",
       "preLaunchTask": "Compile observables"
     },
     {
@@ -76,7 +76,7 @@
       "stopAtEntry": false,
       "cwd": "${workspaceFolder}",
       "environment": [],
-      "externalConsole": false,
+      "console": "integratedTerminal",
       "preLaunchTask": "Compile analysis"
     },
     {
@@ -110,7 +110,7 @@
       "stopAtEntry": false,
       "cwd": "${workspaceFolder}",
       "environment": [],
-      "externalConsole": false,
+      "console": "integratedTerminal",
       "preLaunchTask": "Compile metropolis"
     },
     {
@@ -144,7 +144,7 @@
       "stopAtEntry": false,
       "cwd": "${workspaceFolder}",
       "environment": [],
-      "externalConsole": false,
+      "console": "integratedTerminal",
       "preLaunchTask": "Compile ising"
     },
     {
