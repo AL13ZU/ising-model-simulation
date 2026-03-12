@@ -5,6 +5,8 @@
  * Each spin can be either +1 or -1, and the configuration is stored in the array 's'.
  */
 void generate_random_configuration(char *s, int L) {
+    for (int i=0; i<L*L;i++)
+        s[i] = (rand() % 2) * 2 - 1;
 }
 
 /**
