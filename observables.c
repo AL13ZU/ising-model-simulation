@@ -5,6 +5,22 @@
  * the neighboring spins in the x and y directions.
  */
 void build_direction_vectors(int *xp, int *yp, int *xm, int *ym, int L) {
+
+    //Creo el bucle para asignar los valores que hay que sumar para moverse arriba y a la derecha
+    for ( int i = 0; i< (L+1); i++){ //No llega hasta L porque el ultimo índice de la "fila" o de la columna tiene que ser distinto para cumplir periodicidad
+        xp[i] = 1; //Moverse a la derecha
+        yp[i] = L; //Moverse hacia arriba
+    }
+    xp[L] = -(L-1); //Si es el ultimo de la fila para ir al siguiente voy al primero de la fila
+    yp[L] = -L*(L-1); //Si es el ultimo de la columna voy al principio
+
+    //Creo el bucle para los valores que van abajo y a la izquierda
+    for(int i = 1; i<L; i++){ //Empieza en 1 porque el ultimo de cada fila y columna es el que se comporta distinto para cumplir condiciones periódicas
+        xm[i]= -1; //Moverse izquierda
+        ym[i] = -L; //Moverse abajo
+    }
+    xm[0]= L+1; //Si es el primero de la fila me muevo al último
+    ym[0] = L*(L-1); //Si es el primero de la columna se mueve al último
 }
 
 /**
@@ -12,7 +28,17 @@ void build_direction_vectors(int *xp, int *yp, int *xm, int *ym, int L) {
  * the equation in section 9.2.2.
  */
 double calculate_energy(char* s, int* xp, int* yp, int L) {
-    return 0;
+
+    double energia = 0;
+    int n = 0; //Guarda la posicion de la particula de la cual calculo la energía en cada iteración del bucle
+
+    for(int y = 0; y<L; y++){ // Bucle para recorrer los valores de yp
+        for(int x = 0; x<L; x++){ //Bucle para recorrer los valores de xp
+            energia += s[n]*(s[n+xp[x]]+s[n+yp[y]]); //Multiplico todos los spins por el de su derecha e izquierda
+            n++;
+        }
+    }
+    return energia;
 }
 
 /**
@@ -20,7 +46,12 @@ double calculate_energy(char* s, int* xp, int* yp, int L) {
  * using equation 9.2.
  */
 double calculate_magnetization(char* s, int L) {
-    return 0;
+    int size = L*L;                 // Calculo el tamaño del array
+    double m = 0;                      // magnetización
+    for (int i = 0; i<size; i++){
+        m = m + s[i];               // calculo la magnetización como la suma de spines
+    }
+    return m;
 }
 
 #ifdef DEBUG_OBSERVABLES

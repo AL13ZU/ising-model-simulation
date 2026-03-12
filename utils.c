@@ -5,18 +5,28 @@
  * Each spin can be either +1 or -1, and the configuration is stored in the array 's'.
  */
 void generate_random_configuration(char *s, int L) {
+    for (int i=0; i<L*L;i++)
+        s[i] = (rand() % 2) * 2 - 1;
 }
 
 /**
  * Generates an all-up configuration of spins for the Ising model.
  */
 void generate_all_up_configuration(char *s, int L) {
+    int size = L*L;                     //Calculo la longitud del array
+    for (int i = 0; i<size; i++){
+        s[i] = 1;                       //Les doy el valor 1 (spin "up")
+    }
 }
 
 /**
  * Generates an all-down configuration of spins for the Ising model.
  */
 void generate_all_down_configuration(char *s, int L) {
+    int size = L*L;                     //Calculo la longitud del array
+    for (int i = 0; i<size; i++){
+        s[i] = -1;                       //Les doy el valor -1 (spin "down")
+    }
 }
 
 /**
@@ -24,6 +34,10 @@ void generate_all_down_configuration(char *s, int L) {
  * Spins alternate between +1 and -1 in a checkerboard pattern.
  */
 void generate_chess_board_configuration(char *s, int L) {
+    int size = L*L ;
+    for(int i=0; i<size; i++){
+        s[i]=(-1)^(i) ; //va alternando el signo
+    }
 }
 
 /**
@@ -31,6 +45,20 @@ void generate_chess_board_configuration(char *s, int L) {
  * The generated configuration is stored in the array 's'.
  */
 void generate_configuration(Parameters* parameters, char *s) {
+    //0->random
+    //1->todo +1
+    //2->todo -1
+    //3->ajedrez
+    if(parameters->configuration_flag==0) generate_random_configuration(&s,parameters->L);
+    else{
+        if(parameters->configuration_flag==1) generate_all_up_configuration(&s,parameters->L);
+        else{
+            if(parameters->configuration_flag==2) generate_all_down_configuration(&s,parameters->L);
+            else{
+                if(parameters->configuration_flag==3) generate_chess_board_configuration(&s,parameters->L);
+            }
+        }
+    }
 }
 
 #ifdef DEBUG_UTILS
