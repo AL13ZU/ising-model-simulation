@@ -6,6 +6,22 @@
  */
 void med_var(double* data, int n, double* mean, double* variance)
 {
+    double M, V ; //creo dos variables nuevas para evitar conflictos con punteros
+    M = 0 ;
+    V = 0 ;
+    //MEDIA
+    for(int i=0; i<n; i++){
+        M += data[i] ;
+    }
+    M = M/n ;
+    //VARIANZA
+    for(int i=0; i<n; i++){
+        V += data[i]*data[i] ;
+    }
+    V = V/n - M*M ;
+    V = n*V/(n-1) ;
+    *mean = M ;
+    *variance = V ;
 }
 
 /**
