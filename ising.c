@@ -76,7 +76,7 @@ int main() {
         printf("No se habre el archivo");
     else{
         print_results(f, beta, energy_mean, energy_variance, magnetization_mean, magnetization_variance, abs_magnetization_mean, abs_magnetization_variance);
-    }
+    
 
     //aumentar beta
     double delta_beta = 0.1;
@@ -131,6 +131,9 @@ int main() {
         beta = beta - delta_beta;
     }
 
+        fclose(f);
+
+    }
     /************/
     /* Clean up */
     /************/
