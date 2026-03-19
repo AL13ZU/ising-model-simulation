@@ -8,7 +8,7 @@ int main() {
     Parameters parameters = { 
         .L = 16, 
         .seed = 42, 
-        .configuration_flag = 0, 
+        .configuration_flag = 1, 
         .n_measurements = 100, 
         .n_metropolis_steps = 100, 
         .n_thermalization_steps = 100

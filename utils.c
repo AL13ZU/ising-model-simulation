@@ -33,11 +33,14 @@ void generate_all_down_configuration(char *s, int L) {
  * Generates a chessboard configuration of spins for the Ising model.
  * Spins alternate between +1 and -1 in a checkerboard pattern.
  */
-void generate_chess_board_configuration(char *s, int L) {
-    int size = L*L ;
-    for(int i=0; i<size; i++){
-        s[i] = (-1)^(i) ; //va alternando el signo
+void generate_chess_board_configuration(char *s, int L) { 
+    int n=0;  
+    for(int i=0; i<L; i++){
+        for(int j=0;j<L;j++){
+            s[j+i*L] = pow(-1,j+n); //va alternando el signo
     }
+    n++;
+}
 }
 
 /**
@@ -71,7 +74,7 @@ void print_debug_utils(Parameters parameters, Lattice lattice) {
 
 int main() {
     // Declare and initialize parameters and lattice
-    Parameters parameters = { .L = 4, .seed = 42, .configuration_flag = 0 };
+    Parameters parameters = { .L = 4, .seed = 42, .configuration_flag = 2 };
     Lattice lattice;
 
     ini_ran(parameters.seed);
