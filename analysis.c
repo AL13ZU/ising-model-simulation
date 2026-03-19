@@ -19,7 +19,7 @@ void med_var(double* data, int n, double* mean, double* variance)
         V += data[i]*data[i] ;
     }
     V = (V/n) - (M*M) ;
-    V = n*V/(n-1) ;
+    //V = n*V/(n-1) ;
     *mean = M ;
     *variance = V ;
 }
