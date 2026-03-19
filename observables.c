@@ -38,7 +38,8 @@ double calculate_energy(char* s, int* xp, int* yp, int L) {
             n++;
         }
     }
-    return energia/(2*L*L);
+    return energia;
+    //return energia (2*L*L)
 }
 
 /**

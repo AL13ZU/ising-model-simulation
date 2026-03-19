@@ -119,7 +119,7 @@ int main() {
 
     ini_ran(parameters.seed);
     initialize_lattice_and_measurements(parameters, &lattice, &energy, &magnetization, &abs_magnetization);
-
+    
     // Generate the configuration based on the parameters
     generate_configuration(&parameters, lattice.s);
     build_direction_vectors(lattice.xp, lattice.yp, lattice.xm, lattice.ym, lattice.L);
