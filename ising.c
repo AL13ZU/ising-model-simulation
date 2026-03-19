@@ -110,26 +110,26 @@ int main() {
     //disminuir beta
     beta = beta - delta_beta;
 
-    //Repetir el proceso hacia atras
-    for(i = 1; i < N_pasos; i++){
-        initialize_probability_array(&lattice, beta);
+        //Repetir el proceso hacia atras
+        for(i = 1; i < N_pasos; i++){
+            initialize_probability_array(&lattice, beta);
 
-        for (int j = 0; j < parameters.n_thermalization_steps; j++) {
-            metropolis_update(&lattice);
+            for (int j = 0; j < parameters.n_thermalization_steps; j++) {
+                metropolis_update(&lattice);
+            }
+
+            measure_observables(&parameters, &lattice, energy, magnetization);
+
+            for (int j = 0; j < parameters.n_measurements; j++) {
+                abs_magnetization[j] = fabs(magnetization[j]);
+            }
+
+            compute_medium_error(parameters, beta, energy, magnetization, abs_magnetization, &energy_mean, &energy_variance, &magnetization_mean, &magnetization_variance, &abs_magnetization_mean, &abs_magnetization_variance);
+
+            print_results(f, beta, energy_mean, energy_variance, magnetization_mean, magnetization_variance, abs_magnetization_mean, abs_magnetization_variance);
+
+            beta = beta - delta_beta;
         }
-
-        measure_observables(&parameters, &lattice, energy, magnetization);
-
-        for (int j = 0; j < parameters.n_measurements; j++) {
-            abs_magnetization[j] = fabs(magnetization[j]);
-        }
-
-        compute_medium_error(parameters, beta, energy, magnetization, abs_magnetization, &energy_mean, &energy_variance, &magnetization_mean, &magnetization_variance, &abs_magnetization_mean, &abs_magnetization_variance);
-
-        print_results(f, beta, energy_mean, energy_variance, magnetization_mean, magnetization_variance, abs_magnetization_mean, abs_magnetization_variance);
-
-        beta = beta - delta_beta;
-    }
 
         fclose(f);
 
