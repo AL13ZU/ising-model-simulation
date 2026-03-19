@@ -11,12 +11,12 @@
  */
 void measure_observables(Parameters* parameters, Lattice* lattice, double* energy, double* magnetization) {
     int i;
-    for(i=0;i<parameters->n_measurements;i++){
-        //Como no sé si hay generada una configuración inicialmente, genero primero una configuración como me ha aconsejado el doctorando, lo que equivale a desechar la inicial si la hubiera
-        generate_configuration(parameters,lattice->s);
-        energy[i]=calculate_energy(lattice->s,lattice->xp,lattice->yp,lattice->L);
-        magnetization[i]=calculate_magnetization(lattice->s,lattice->L);
-        //No sé si las L que hay que pasar a energy y a magnetization son las del struct parameters o de lattice
+    for(i=0; i<parameters->n_measurements; i++){
+        for(int j=0;j<parameters->n_metropolis_steps;j++)
+            metropolis_update(lattice);
+            
+        energy[i] = calculate_energy(lattice->s, lattice->xp, lattice->yp, lattice->L);
+        magnetization[i] = calculate_magnetization(lattice->s, lattice->L);
     }
 }
 
@@ -26,12 +26,26 @@ void measure_observables(Parameters* parameters, Lattice* lattice, double* energ
  * updating the temperature and before performing the Metropolis updates. 
  */
 void initialize_probability_array(Lattice* lattice, double beta) {
+    lattice->prob[0] = exp((-1)*beta*(-8));
+    lattice->prob[1] = exp((-1)*beta*(-4));
+    lattice->prob[2] = exp((-1)*beta*(0));
+    lattice->prob[3] = exp((-1)*beta*(4));
+    lattice->prob[4] = exp((-1)*beta*(8));
 }
 
 /**
  * Perform the Metropolis algorithm to update the spin configuration of the lattice.
  */
 void metropolis_update(Lattice* lattice) {
+    int n, x, y, index;
+    n = 0;
+    for(y=0; y<lattice->L; y++){
+        for(x=0; x<lattice->L; x++){
+            index = lattice->s[n] * (lattice->s[n+lattice->xp[x]] + lattice->s[n+lattice->yp[y]] + lattice->s[n+lattice->xm[x]] + lattice->s[n+lattice->ym[y]]) / 2 + 2;
+            if(Random() < lattice->prob[index]) lattice->s[n] = - lattice->s[n];
+            n++;
+        }
+    }
 }
 
 #ifdef DEBUG_METROPOLIS
@@ -79,12 +93,12 @@ int main() {
     /*****************/
 
     Parameters parameters = { 
-        .L = 16, 
+        .L = 64, 
         .seed = 42, 
         .configuration_flag = 0, 
         .n_measurements = 100, 
-        .n_metropolis_steps = 100, 
-        .n_thermalization_steps = 100
+        .n_metropolis_steps = 1000, 
+        .n_thermalization_steps = 1000
     };
 
     Lattice lattice;
@@ -103,7 +117,7 @@ int main() {
     /**************/
 
     // Set the temperature of the system
-    double beta = 2; // Inverse temperature (1/T)
+    double beta = 0.01; // Inverse temperature (1/T)
     initialize_probability_array(&lattice, beta);
 
     // Measure n_measurements times the energy and magnetization of the system after thermalization
