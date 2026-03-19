@@ -54,6 +54,7 @@ void free_lattice_and_measurements(Lattice* lattice, double* energy, double* mag
 // Function prototypes for metropolis.c
 void measure_observables(Parameters* parameters, Lattice* lattice, double* energy, double* magnetization);
 void metropolis_update(Lattice* lattice);
+void initialize_probability_array(Lattice* lattice, double beta);
 
 // Function prototypes for observables.c
 void build_direction_vectors(int *xp, int *yp, int *xm, int *ym, int L);
