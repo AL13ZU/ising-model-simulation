@@ -43,7 +43,7 @@ int main() {
 
     //Asegurarse de que el archivo esta vacio (página de los apuntes 200)
     FILE *fout;
-    fout = fopen("resultados.txt", "w");
+    fout = fopen("results/resultados.txt", "w");
     fclose(fout);
 
     //inicializamos beta
