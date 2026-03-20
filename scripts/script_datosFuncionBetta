@@ -17,10 +17,11 @@ set output
 
 # Plotea con barras de error
 
-plot "resultados.txt" using 1:2:(sqrt($3)) with yerrorlines title "Energy", \
-    "resultados.txt" using 1:4:(sqrt($5)) with yerrorlines title "Magnetization", \
-    "resultados.txt" using 1:6:(sqrt($7)) with yerrorlines title "Abs Magnetization"
-
+# Plotea con barras de error
+plot "resultados.txt" using 1:2:(sqrt($3)) with yerrorlines lw 2 lc rgb "red" title "Energy", \
+     "resultados.txt" using 1:4:(sqrt($5)) with yerrorlines lw 2 lc rgb "forest-green" title "Magnetization", \
+     "resultados.txt" using 1:6:(sqrt($7)) with yerrorlines lw 2 lc rgb "blue" title "Abs Magnetization"
+set output
 
 
 
