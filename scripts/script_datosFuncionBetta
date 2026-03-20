@@ -1,0 +1,27 @@
+set terminal pngcairo size 800,600
+set output 'DatosFuncionBetaGeneral.png'
+
+set xlabel "Beta"
+set grid
+set key outside right top
+set autoscale
+set xzeroaxis linetype -1 linewidth 1.5
+
+#Plotea SIN barras de error
+
+plot "resultados.txt" using 1:2 with lines lw 2 lc rgb "red" title "Energy Mean", \
+     "resultados.txt" using 1:4 with lines lw 2 lc rgb "forest-green" title "Mag Mean", \
+     "resultados.txt" using 1:6 with lines lw 2 lc rgb "blue" title "Abs Mag Mean"
+
+set output
+
+# Plotea con barras de error
+
+# Plotea con barras de error
+plot "resultados.txt" using 1:2:(sqrt($3)) with yerrorlines lw 2 lc rgb "red" title "Energy", \
+     "resultados.txt" using 1:4:(sqrt($5)) with yerrorlines lw 2 lc rgb "forest-green" title "Magnetization", \
+     "resultados.txt" using 1:6:(sqrt($7)) with yerrorlines lw 2 lc rgb "blue" title "Abs Magnetization"
+set output
+
+
+
