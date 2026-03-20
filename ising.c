@@ -71,7 +71,7 @@ int main() {
 
     //Guardar los resultados
     FILE *f;
-    f = fopen("resultados.txt", "w");
+    f = fopen("results/resultados.txt", "w");
     if(f == NULL)
         printf("No se habre el archivo");
     else{
