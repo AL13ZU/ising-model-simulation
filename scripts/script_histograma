@@ -1,4 +1,4 @@
-b = 3 se lo damos nonostros con el V
-a = -4 se lo damos nosotros con el V
+b = 3 
+a = -4 
 set yrange[0:1]
-plot “hist.txt” u 1:2 w boxes, 1.0/(b-a)
+plot "energy_histogram_L64.txt" u 1:2 w boxes, 1.0/(b-a)

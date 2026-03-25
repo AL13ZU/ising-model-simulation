@@ -27,4 +27,14 @@ void save_configuration(const char* filename, char* s, int L) { //A FUTURO:  EST
  * Saves a histogram of the given data to a file specified by 'filename'.
  */
 void save_histogram(const char* filename, double* hist, int n_bins, double delta, double min) {
+    FILE *f;
+f = fopen(filename, "w");
+if (f ==NULL){
+    printf("Error");
+}
+else{
+    for (int i=0; i<n_bins; i++) //Printeo el histograma
+        fprintf(f," %f  %f \n", (delta*i)+min+(delta/2),hist[i]); //Printeo dos datos para decirle a gnuplot que represente los valores del histograma en función de la x (el ancho de cada histograma)
+}                                                                 //Le sumo delta/2 porque gnuplot para representar el valor que le paso es el del centro de la caja
+fclose(f);
 }

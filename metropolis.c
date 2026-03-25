@@ -96,7 +96,7 @@ int main() {
         .L = 64, 
         .seed = 42, 
         .configuration_flag = 0, 
-        .n_measurements = 100, 
+        .n_measurements = 1000, 
         .n_metropolis_steps = 1000, 
         .n_thermalization_steps = 1000
     };
