@@ -1,5 +1,5 @@
 set terminal pngcairo size 800,600
-set output 'DatosFuncionBetaGeneral.png'
+set output 'DatosFuncionBetaCritico128.png'
 
 set xlabel "Beta"
 set grid
@@ -9,9 +9,9 @@ set xzeroaxis linetype -1 linewidth 1.5
 
 #Plotea SIN barras de error
 
-plot "resultados.txt" using 1:2 with lines lw 2 lc rgb "red" title "Energy Mean", \
-     "resultados.txt" using 1:4 with lines lw 2 lc rgb "forest-green" title "Mag Mean", \
-     "resultados.txt" using 1:6 with lines lw 2 lc rgb "blue" title "Abs Mag Mean"
+plot "results/BetaCritico_128.txt" using 1:2 with lines lw 2 lc rgb "red" title "Energy Mean", \
+     "results/BetaCritico_128.txt" using 1:4 with lines lw 2 lc rgb "forest-green" title "Mag Mean", \
+     "results/BetaCritico_128.txt" using 1:6 with lines lw 2 lc rgb "blue" title "Abs Mag Mean"
 
 set output
 

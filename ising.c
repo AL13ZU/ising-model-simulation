@@ -18,12 +18,12 @@ int main() {
     /*****************/
 
     Parameters parameters = { 
-        .L = 16, 
+        .L = 64, 
         .seed = 42, 
         .configuration_flag = 1, 
         .n_measurements = 100, 
-        .n_metropolis_steps = 100, 
-        .n_thermalization_steps = 100
+        .n_metropolis_steps = 1000, 
+        .n_thermalization_steps = 2500
     };
 
     Lattice lattice;
@@ -43,11 +43,11 @@ int main() {
 
     //Asegurarse de que el archivo esta vacio (página de los apuntes 200)
     FILE *fout;
-    fout = fopen("results/resultados.txt", "w");
+    fout = fopen("results/BetaCritico_128.txt", "w");
     fclose(fout);
 
     //inicializamos beta
-    double beta = 0.001;
+    double beta = 0.01;
     initialize_probability_array(&lattice, beta);
 
     //Termalización del sistema
@@ -71,21 +71,21 @@ int main() {
 
     //Guardar los resultados
     FILE *f;
-    f = fopen("results/resultados.txt", "w");
+    f = fopen("results/BetaCritico_128.txt", "w");
     if(f == NULL)
-        printf("No se habre el archivo");
+        printf("No se abre el archivo");
     else{
         print_results(f, beta, energy_mean, energy_variance, magnetization_mean, magnetization_variance, abs_magnetization_mean, abs_magnetization_variance);
     
 
+    int i, N_pasos = 100;
+    double beta_max=5;
     //aumentar beta
-    double delta_beta = 0.1;
+    double delta_beta = (beta_max-beta)/N_pasos;
     beta = beta + delta_beta;
 
     //Repetir el proceso
-    int i, N_pasos = 100;
-    double beta_max;
-    beta_max = beta + (delta_beta * N_pasos);
+    //beta_max = beta + (delta_beta * N_pasos);
     for(i = 1; i < N_pasos; i++){
         printf("Paso %d\n", i);
         initialize_probability_array(&lattice, beta);
